@@ -30,7 +30,7 @@ Author: Angelina Popova
   * Uses `DE_data_1.tsv` filtered to the **top 100 most highly expressed genes** (ranked by total expression across all samples).
 
 * **1.2 Volcano Plot (`volcano_plot.png`):**
-  * Uses `DE_data_2.gz` to visualize statistical significance ($$-\log_{10}(\text{adjusted } p\text{-value})$$) versus magnitude of change ($$\log_2(\text{Fold Change})$$).
+  * Uses `DE_data_2.gz` to visualize statistical significance $$-\log_{10}(\text{adjusted } p\text{-value})$$ versus magnitude of change $$\log_2(\text{Fold Change})$$.
 
 ### 2. Custom Visualizations (`russian_elections_2018.csv`)
 * **2.1 Heatmap with Zoom Inset (`elections_1.png`):**
