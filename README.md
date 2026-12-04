@@ -1,109 +1,54 @@
-# HW 9. Visualization
+# Data Visualization in Python
 
-В этом задании мы научимся делать визуализацию в Python.
+This repository contains solutions for **Homework 9: Data Visualization in Python**, implemented in `HW9_Visualization.ipynb` using `matplotlib`, `seaborn`, `pandas`, and `numpy`. The project covers reproducing bioinformatics plots, building custom multi-panel and zoomed visualizations on electoral data, and creating vector graphics from scratch.
 
-## 1 Неотличимо от оригинала
+Author: Angelina Popova
 
-Здесь для примера мы воспользуемся данными [дифференциальной экспрессии генов](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D0%BB%D0%B8%D1%87%D0%B5%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B0%D0%BD%D0%B0%D0%BB%D0%B8%D0%B7_%D1%8D%D0%BA%D1%81%D0%BF%D1%80%D0%B5%D1%81%D1%81%D0%B8%D0%B8_%D0%B3%D0%B5%D0%BD%D0%BE%D0%B2). В самом обычном случае, производится РНК-секвенирование разных образцов, после чего, выравнивая РНКу, люди получают сколько прочтений пришлось на каждый ген (в штуках, counts). Далее делается два относительно хитрых шага - нормализация и статистическое сравнение образцов. Их содержание - не суть данного задания, у вас еще будет проект на практикуме по РНК-секу. Здесь мы просто заранее научимся оформлять соотвествующие графики. В репозитории вы можете найти два файла: 
- 
-- `DE_data_1.tsv` - это уже нормализованные count'ы прочтений
-- `DE_data_2.gz` - это таблица статистического сравнения анализа диффэкспрессии
+---
 
-Данные ~~взяты с потолка~~ относятся к разным экспериментам. **Ваша задача** - в ноутбуке `HW9_Visualization.ipynb` построить графики максимально похожие на то что приложено в репозитории (`heatmap.png` и `volcano_plot.png`). Внизу есть чек-лист для сверки, чем ближе к референсу сделаете тем лучше. 
+## Project Structure
 
+```text
+├── HW9_Visualization.ipynb      # Main Jupyter Notebook with code and analysis
+├── data/
+│   ├── DE_data_1.tsv            # Normalized gene expression counts
+│   ├── DE_data_2.gz             # Differential expression statistical results
+│   └── russian_elections_2018.csv # 2018 Russian presidential election data
+├── heatmap.png                  # Task 1.1 output: Clustered heatmap of top 100 genes
+├── volcano_plot.png             # Task 1.2 output: Differential expression volcano plot
+├── elections_1.png              # Task 2.1 output: Heatmap with custom zoom inset
+├── elections_2.png              # Task 2.2 output: Multi-panel dashboard with shared axes
+├── meme.png                     # Task 3 output: Vector meme drawn purely with Matplotlib
+└── README.md                    # Project documentation
+```
+---
 
-### 1.1 Heatmap 
-      
-Данные - `DE_data_1.tsv`. По горизонтали - образцы, по вертикали - гены. В качестве значений отображаются нормализованные count'ы которые уже даны в таблице. **Постройте heatmap только по 100 самым экспрессирующимся генам** (фильтруйте по суммарной экспрессии по всем образцам). Обратите внимание на то, что образы проаннотированы цветами в верхней части heatmap. Тут возможно придется подольше подумать чтобы смочь так сделать. Если не сможете - оставьте без этого. Цвета можете выбрать какие хотите, но если что у меня тут `['#0099CC',  '#CCFFCC', '#66CCFF', '#7247D7', '#8D6DD7']` и цветовая схема `mako`. Также при желании можете поиграться с методом кластеризации, у меня тут `ward`. 
+## Implemented Visualizations
 
+### 1. Reproducing Reference Bioinformatics Plots
+* **1.1 Clustered Heatmap (`heatmap.png`):**
+  * Uses `DE_data_1.tsv` filtered to the **top 100 most highly expressed genes** (ranked by total expression across all samples).
 
-### 1.2 Volcano plot
-   
-Данные - `DE_data_2.gz` (pandas умеет открывать`.gz` файлы, поэтому разжимать их не обязательно). По оси X отложен logFC (Logarithmic Fold Change) - во сколько раз изменилась экспрессия гена в степенях двойки. По оси Y откладывается уровень значимости данных изменений в виде отрицательного десятичного логарифма p-value (с поправкой на множественное сравнение). Данные уже предобработаны, считать p-value и брать логарифмы не надо, просто используйте колонки logFC и log_pval. 
+* **1.2 Volcano Plot (`volcano_plot.png`):**
+  * Uses `DE_data_2.gz` to visualize statistical significance $$-\log_{10}(\text{adjusted } p\text{-value})$$ versus magnitude of change $$\log_2(\text{Fold Change})$$.
 
+### 2. Custom Visualizations (`russian_elections_2018.csv`)
+* **2.1 Heatmap with Zoom Inset (`elections_1.png`):**
+  * Aggregates precinct-level voting data by federal subject (`region_name`) and ranks regions and candidates by total votes.
+  * Uses `ax.inset_axes()` and custom `ConnectionPatch` pointers to magnify the top 5 regions and top 4 candidates, displaying exact vote counts inside the zoomed cells.
 
-## 2 Сам себе режиссер
+* **2.2 Multi-Panel Dashboard with Shared Axes (`elections_2.png`):**
+  * Arranged via `GridSpec` and `subgridspec` into three coordinated subplots:
+    1. **Regional Scatter Plot:** Compares total regional votes against the winner's vote share, encoded with a continuous `colorbar` representing the 2nd place's share.
+    2. **Top-3 Candidates Share (`sharex`):** Line plot comparing percentage shares of the top three candidates across the 10 largest regions, complete with a legend.
+    3. **Total Regional Turnout (`sharex`):** Bar chart aligned directly beneath the line plot along a shared regional axis  with exact vote totals annotated above each bar.
 
-Возьмите какие-либо другие данные. Рекомендуется взять:
-- Данные с которыми вы работали на любом из предметов в рамках годовой (например, *olympics*)
-- Данные с которыми вы работаете в рамках вашей исследовательской работы
-- Данные предложенные в [course_materials/data](https://github.com/Python-BI-2026-27/course_materials/tree/main/data) 
+### 3. Vector Meme (`meme.png`)
+* Drawn **exclusively using Matplotlib** (`matplotlib.path.Path`, `matplotlib.patches.PathPatch`) without importing external raster images.
 
-На выбранных данных постройте 2 графика:
+### 4. Publication-Quality Export
+* All 5 figures are exported as high-resolution (`300 DPI`) PNG files using `bbox_inches='tight'` and explicit white backgrounds to prevent label clipping or overlapping elements.
 
-### 2.1 График с zoom-вставкой 
-
-Подсказки: [раз](https://matplotlib.org/stable/gallery/subplots_axes_and_figures/zoom_inset_axes.html#sphx-glr-gallery-subplots-axes-and-figures-zoom-inset-axes-py) и [два](https://matplotlib.org/stable/gallery/subplots_axes_and_figures/axes_zoom_effect.html#sphx-glr-gallery-subplots-axes-and-figures-axes-zoom-effect-py)
-
-
-### 2.2 График с под-графиками
-
-Должно быть как минимум 3 под-графика, один из которых должен обязательно иметь цветовую шкалу, другой - легенду, и два под-графика должны иметь общую ось (*shared axes*).
-
-Рекомендуется использовать [`plt.subplots`](https://matplotlib.org/stable/gallery/subplots_axes_and_figures/subplots_demo.html#sharing-axes) или [`Gridspec`](https://matplotlib.org/stable/gallery/subplots_axes_and_figures/gridspec_multicolumn.html#sphx-glr-gallery-subplots-axes-and-figures-gridspec-multicolumn-py), Также обратите внимание на следующие материалы: 
-- [Arranging multiple  axes](https://matplotlib.org/stable/users/explain/axes/arranging_axes.html)
-- [Legend guide](https://matplotlib.org/stable/users/explain/axes/legend_guide.html)
-- [Placing colorbars](https://matplotlib.org/stable/users/explain/axes/colorbar_placement.html)
-- [Customized Colorbars](https://matplotlib.org/stable/users/explain/colors/colorbar_only.html)
-
-Графики 2.1 и 2.2 могут быть любыми, но постарайтесь все-таки сделать их осмысленными и отвечающими на какой-то вопрос. Также обратите внимание чтобы у вас были подробно и качественно сделаны подписи по осям, заголовки, аннотации на графиках если нужно. Просто по одному лишь графику, без чтения вашего кода и доп. текста должно быть понятно что это за датасет и что именно происходит на картинке.
-
-
-## 3 Мем
-
-Отрисуйте любой мем ***исключительно*** средствами `matplotlib`. Должно быть узнаваемо :)
-
-Решение просто через `imshow`/`matshow` сохранненной картинки не будет приниматься.
-
-## 4 Сохранение графиков
-
-Сохраните каждый график в отдельный *png*-файл (5 штук) так чтобы изображение было публикабельного качества (ничего не наезжает, подписи хорошо видны и т.п.).
-
-## Комментарии:
-- **НЕ** создавайте новых веток и копий файлов.
-- Не страшно, если графики будут слегка отличаться. В reverse engineering важно уметь вовремя остановиться
-- Можно использовать **только** numpy, pandas, matplotlib, seaborn и стандартную библиотеку. **Остальное - по согласованию.** 
-- Можете создавать доп. ячейки в ноутбуке, но, пожалуйста, перед отправкой соберите каждое задание в одну ячейку.
-- Перед отправкой проверьте что ваш ноутбук работает. Нажмите на панели сверху `Kernel` -> `Restart Kernel and Run All Cells...`. Проверьте что нет ошибок.
-
-### Чек-лист
-  - Heatmap
-    - [ ] Только топ-100 генов
-    - [ ] Есть дендрограмма кластеризации по обеим осям
-    - [ ] Цветовая аннотация типа образца и повторности
-    - [ ] *Доп. повышенной сложности* - добавить текстовую аннотацию или легенду для типов образцов и повторностей (советую оставить на самый конец если будет время)
-    
-  - Volcano-plot
-      - [ ]  Цвета сегментов (significantly/non-significantly , upregulated/downregulated)
-      - [ ]  Разделение сегментов cерыми тонкими пунктирными линиями
-      - [ ]  Подпись "p_value = 0.05" над соответствующей линией
-      - [ ]  Размер точек
-      - [ ]  xlabel, ylabel и title - жирным курсивом, размером +- как на картинке
-      - [ ]  Основание логарифма в нижнем регистре
-      - [ ]  Размер и толщина ticks на осях X и Y (minor ticks должны отображаться)
-      - [ ]  Симметричные лимиты для оси X, но чтобы все данные помещались. Вычислите эти лимиты из данных, никакого хардкодинга.
-      - [ ]  Толщина осей
-      - [ ]  Размер и шрифт букв в легенде
-      - [ ]  Размер маркеров в легенде
-      - [ ]  Небольшая тень от легенды вправо вниз
-      - [ ]  Проаннотировать подписями топ-2 генов, **значимо** **снизивших** экспрессию, и топ-2 генов, **значимо** **увеличивших** экспрессию
-      - [ ]  Добавить красные стрелочки с чёрной гранью между аннотацией и точкой
-
-
-
-
-### Pазбалловка
-
-- Heatmap - **15 баллов**
-- Volcano plot - **30 баллов**
-- Собственный график 1 **15 баллов**
-- Собственный график 2 **20 баллов**
-- Мем - **5 баллов**
-- Публикабельные png-файлы - **15 баллов**
-
-
-
-Удачи! ✨✨
-
+---
 
 
