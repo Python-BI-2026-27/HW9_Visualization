@@ -13,7 +13,7 @@ Author: Angelina Popova
 ├── data/
 │   ├── DE_data_1.tsv            # Normalized gene expression counts
 │   ├── DE_data_2.gz             # Differential expression statistical results
-│   └── russian_elections_2018.csv # 2018 Russian presidential election precinct data
+│   └── russian_elections_2018.csv # 2018 Russian presidential election data
 ├── heatmap.png                  # Task 1.1 output: Clustered heatmap of top 100 genes
 ├── volcano_plot.png             # Task 1.2 output: Differential expression volcano plot
 ├── elections_1.png              # Task 2.1 output: Heatmap with custom zoom inset
@@ -30,7 +30,7 @@ Author: Angelina Popova
   * Uses `DE_data_1.tsv` filtered to the **top 100 most highly expressed genes** (ranked by total expression across all samples).
 
 * **1.2 Volcano Plot (`volcano_plot.png`):**
-  * Uses `DE_data_2.gz` to visualize statistical significance ($-\log_{10}(\text{adjusted } p\text{-value})$) versus magnitude of change ($\log_2(\text{Fold Change})$).
+  * Uses `DE_data_2.gz` to visualize statistical significance ($$-\log_{10}(\text{adjusted } p\text{-value})$$) versus magnitude of change ($\log_2(\text{Fold Change})$).
 
 ### 2. Custom Visualizations (`russian_elections_2018.csv`)
 * **2.1 Heatmap with Zoom Inset (`elections_1.png`):**
