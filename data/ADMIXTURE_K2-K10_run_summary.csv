@@ -1,0 +1,10 @@
+﻿K,selected_seed,selected_CV,selected_loglikelihood,n_runs,mean_CV,sd_CV,min_CV,max_CV,selection_criterion,source_Q
+2,20263702,0.45216,-120961.330354,30,0.46141,0.01691,0.44528,0.50103,maximum_loglikelihood,araneus_DP5_R095_no124_296_unlinked1500_admix_no_daphenodon.2.Q
+3,20261203,0.45738,-111451.007595,30,0.48876,0.01276,0.45738,0.52981,maximum_loglikelihood,araneus_DP5_R095_no124_296_unlinked1500_admix_no_daphenodon.3.Q
+4,20265004,0.50359,-103539.865706,30,0.52389,0.02015,0.49687,0.56841,maximum_loglikelihood,araneus_DP5_R095_no124_296_unlinked1500_admix_no_daphenodon.4.Q
+5,20264305,0.55833,-98050.468727,30,0.57058,0.01734,0.53812,0.61334,maximum_loglikelihood,araneus_DP5_R095_no124_296_unlinked1500_admix_no_daphenodon.5.Q
+6,20262606,0.57113,-92052.438436,30,0.62018,0.01869,0.57113,0.66174,maximum_loglikelihood,araneus_DP5_R095_no124_296_unlinked1500_admix_no_daphenodon.6.Q
+7,20264007,0.65100,-88665.241416,30,0.67599,0.02734,0.54947,0.70710,maximum_loglikelihood,araneus_DP5_R095_no124_296_unlinked1500_admix_no_daphenodon.7.Q
+8,20264508,0.70719,-84203.102215,30,0.71564,0.03300,0.57309,0.76539,maximum_loglikelihood,araneus_DP5_R095_no124_296_unlinked1500_admix_no_daphenodon.8.Q
+9,20264509,0.77792,-79856.664727,30,0.73341,0.07085,0.59921,0.84773,maximum_loglikelihood,araneus_DP5_R095_no124_296_unlinked1500_admix_no_daphenodon.9.Q
+10,20263710,0.78250,-76785.943464,30,0.77509,0.07100,0.63301,0.88074,maximum_loglikelihood,araneus_DP5_R095_no124_296_unlinked1500_admix_no_daphenodon.10.Q
